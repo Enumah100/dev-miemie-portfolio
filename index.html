@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Modern Portfolio</title>
+</head>
+<body>
+
+<div class="particles">
+  <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+  <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+  <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+  <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+  <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+  <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+  <div class="particle" style="left: 80%; animation-delay: 7s;"></div>
+  <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+</div>
+
+<div class="floating-elements">
+  <div class="floating-circle"></div>
+  <div class="floating-circle"></div>
+  <div class="floating-circle"></div>
+</div>
+
+<header>
+  <div class="container">
+    <h1>Hello, I'm Dev Miemie!</h1>
+    <p>Where Function Meets Aesthetic</p>
+  </div>
+</header>
+
+<div class="container">
+  <section class="section intro">
+    <img src="../images/ameedat.jpg" alt="Ada's professional photo">
+    <p>I'm a passionate developer who transforms innovative ideas into stunning digital experiences. With a keen eye for design and a love for clean code, I create websites that not only look beautiful but perform exceptionally. Welcome to my creative space!</p>
+  </section>
+
+  <section class="section skills">
+    <h2>My Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-item">HTML5 & CSS3</div>
+      <div class="skill-item">JavaScript (ES6+)</div>
+      <div class="skill-item">Git & GitHub</div>
+      <div class="skill-item">Responsive & Modern Design</div>
+      <div class="skill-item">Node.js</div>
+      <div class="skill-item">Client & Business Solutions</div>
+    </div>
+  </section>
+
+  <section class="section services">
+    <h2>What I Offer</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Building responsive, fast-loading websites using modern technologies and best practices for optimal performance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Frontend Development</h3>
+        <p>Creating interactive and dynamic user interfaces with HTML5, CSS3, JavaScript, and modern frameworks.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Backend Development</h3>
+        <p>Developing server-side applications and APIs using Node.js to power your web applications efficiently.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Custom Solutions</h3>
+        <p>Developing tailored business solutions that meet your specific needs and help your brand stand out online.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact">
+    <h2>Let's Connect</h2>
+    <form class="contact-form" id="contact-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="from_name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="from_email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="number">Your Number</label>
+        <input type="text" id="number" name="from_number" required placeholder="Enter your phone number...">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project ideas..."></textarea>
+      </div>
+
+      
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <span class="btn-text">Send Message</span>
+        <span class="btn-loading" style="display: none;">Sending...</span>
+      </button>
+    </form>
+    
+    <div id="form-status" style="margin-top: 1rem; text-align: center; font-weight: 600;"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// Initialize EmailJS
+(function() {
+    emailjs.init("sdcRx9jgWvVhBnGuz"); // Your public key
+})();
+
+// Handle form submission
+document.getElementById('contact-form').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent default form submission
+    
+    const submitBtn = document.getElementById('submit-btn');
+    const btnText = document.querySelector('.btn-text');
+    const btnLoading = document.querySelector('.btn-loading');
+    const formStatus = document.getElementById('form-status');
+    
+    // Show loading state
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline';
+    submitBtn.disabled = true;
+    formStatus.innerHTML = '';
+    
+    // Send email using EmailJS
+    emailjs.sendForm('service_xxxxxxx', 'template_ar1os6f', this)
+        .then(function() {
+            // Success
+            formStatus.innerHTML = '<div style="color: #10b981; background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 10px;">✅ Message sent successfully! I\'ll get back to you soon.</div>';
+            document.getElementById('contact-form').reset(); // Clear form
+        }, function(error) {
+            // Error
+            console.log('Failed to send email:', error);
+            formStatus.innerHTML = '<div style="color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 10px;">❌ Failed to send message. Please try again or email me directly.</div>';
+        })
+        .finally(function() {
+            // Reset button state
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+            submitBtn.disabled = false;
+        });
+});
+
+// Add some interactive particles on mouse move
+document.addEventListener('mousemove', function(e) {
+  if (Math.random() > 0.98) {
+    createTrailParticle(e.clientX, e.clientY);
+  }
+});
+
+function createTrailParticle(x, y) {
+  const particle = document.createElement('div');
+  particle.style.position = 'fixed';
+  particle.style.left = x + 'px';
+  particle.style.top = y + 'px';
+  particle.style.width = '4px';
+  particle.style.height = '4px';
+  particle.style.backgroundColor = 'rgba(139, 92, 246, 0.6)';
+  particle.style.borderRadius = '50%';
+  particle.style.pointerEvents = 'none';
+  particle.style.zIndex = '1000';
+  particle.style.animation = 'fadeOut 2s forwards';
+  
+  document.body.appendChild(particle);
+  
+  setTimeout(() => {
+    document.body.removeChild(particle);
+  }, 2000);
+}
+
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes fadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+  }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
